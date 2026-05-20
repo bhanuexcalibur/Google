@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhanu Kumar &times; Google &middot; Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:      #f8f6f2;
+  --bg2:     #f0ede8;
+  --bg3:     #e8e4dd;
+  --paper:   #fdfcfa;
+  --ink:     #1a1917;
+  --ink2:    #4a4845;
+  --ink3:    #9a9690;
+  --ink4:    #c5c1ba;
+  --bdr:     rgba(26,25,23,0.1);
+  --bmd:     rgba(26,25,23,0.18);
+  --g-blue:  #1a73e8;
+  --g-red:   #ea4335;
+  --g-yel:   #fbbc04;
+  --g-grn:   #34a853;
+  --g-bdim:  rgba(26,115,232,0.1);
+  --g-rdim:  rgba(234,67,53,0.1);
+  --g-ydim:  rgba(251,188,4,0.12);
+  --g-gdim:  rgba(52,168,83,0.1);
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:64px;}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Instrument Sans',sans-serif;font-size:16px;
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* READING BAR */
+.rbar{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--g-blue),var(--g-red),var(--g-yel),var(--g-grn));
+  z-index:600;width:0%;transition:width 0.06s linear;
+}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:300;
+  background:rgba(248,246,242,0.96);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--bdr);
+}
+.nav-i{
+  max-width:1160px;margin:0 auto;padding:0 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;gap:16px;
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  color:var(--ink);letter-spacing:0.02em;white-space:nowrap;flex-shrink:0;
+}
+.nav-logo .x{color:var(--ink4);margin:0 6px;}
+.nav-logo .g{
+  display:inline-flex;gap:1px;
+}
+.nav-logo .g span:nth-child(1){color:var(--g-blue);}
+.nav-logo .g span:nth-child(2){color:var(--g-red);}
+.nav-logo .g span:nth-child(3){color:var(--g-yel);}
+.nav-logo .g span:nth-child(4){color:var(--g-blue);}
+.nav-logo .g span:nth-child(5){color:var(--g-grn);}
+.nav-logo .g span:nth-child(6){color:var(--g-red);}
+
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.np{
+  font-size:12px;font-weight:500;padding:6px 14px;
+  border-radius:100px;border:1px solid var(--bdr);
+  color:var(--ink2);background:transparent;
+  text-decoration:none;transition:all 0.15s;white-space:nowrap;
+}
+.np:hover{border-color:var(--bmd);color:var(--ink);}
+.np.cta{
+  background:var(--g-blue);border-color:var(--g-blue);color:#fff;
+}
+.np.cta:hover{opacity:0.88;}
+
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;background:none;border:none;padding:4px;flex-shrink:0;
+}
+.hamburger span{
+  display:block;width:22px;height:1.5px;
+  background:var(--ink);border-radius:2px;transition:transform 0.3s,opacity 0.3s;
+}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+.mob-menu{
+  display:none;position:fixed;inset:0;top:60px;
+  background:var(--bg);z-index:290;
+  flex-direction:column;padding:28px 5vw;
+  border-top:1px solid var(--bdr);
+}
+.mob-menu.open{display:flex;}
+.mob-menu a{
+  display:block;font-size:22px;
+  font-family:'Playfair Display',serif;font-weight:700;
+  color:var(--ink);text-decoration:none;
+  padding:16px 0;border-bottom:1px solid var(--bdr);
+}
+.mob-menu a:last-child{border-bottom:none;}
+.mob-menu a.cta-mob{color:var(--g-blue);}
+
+@media(max-width:720px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.52s ease,transform 0.52s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* MASTHEAD */
+.masthead{
+  padding:0 5vw;border-bottom:3px solid var(--ink);
+  max-width:100%;
+}
+.mast-i{
+  max-width:1160px;margin:0 auto;
+  padding:64px 0 40px;
+}
+.mast-kicker{
+  display:flex;align-items:center;gap:10px;margin-bottom:24px;
+}
+.mast-dots{display:flex;gap:6px;}
+.dot{width:11px;height:11px;border-radius:50%;}
+.dot.b{background:var(--g-blue);}
+.dot.r{background:var(--g-red);}
+.dot.y{background:var(--g-yel);}
+.dot.g{background:var(--g-grn);}
+.mast-kicker-txt{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--ink3);
+}
+
+.mast-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,9vw,116px);
+  font-weight:800;line-height:0.9;letter-spacing:-0.03em;
+  color:var(--ink);margin-bottom:32px;
+}
+.mast-title .accent{color:var(--g-blue);}
+.mast-title em{font-style:italic;color:var(--ink2);}
+
+.mast-sub{
+  font-size:clamp(15px,1.8vw,18px);color:var(--ink2);
+  max-width:620px;line-height:1.75;margin-bottom:40px;font-weight:400;
+}
+.mast-sub strong{color:var(--ink);font-weight:600;}
+
+.mast-meta{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-top:1px solid var(--bdr);border-left:1px solid var(--bdr);
+  margin-top:16px;
+}
+.meta-cell{
+  padding:16px 20px;border-right:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+}
+.meta-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;
+}
+.meta-val{font-size:13px;font-weight:600;color:var(--ink);line-height:1.4;}
+@media(max-width:640px){
+  .mast-meta{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:380px){
+  .mast-meta{grid-template-columns:1fr;}
+}
+
+/* SECTION WRAPPER */
+.wrap{max-width:1160px;margin:0 auto;padding:0 5vw;}
+section{padding:72px 0;border-bottom:1px solid var(--bdr);}
+section:last-of-type{border-bottom:none;}
+
+/* SECTION EYEBROW */
+.sec-ey{
+  display:flex;align-items:center;gap:0;margin-bottom:40px;
+}
+.sec-num{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);
+  padding:4px 12px 4px 0;border-right:1px solid var(--bdr);margin-right:12px;
+}
+.sec-nm{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--g-blue);
+}
+
+/* SECTION TITLES */
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,44px);font-weight:700;
+  line-height:1.15;letter-spacing:-0.02em;color:var(--ink);margin-bottom:16px;
+}
+.sec-title em{font-style:italic;color:var(--ink2);}
+.sec-lead{
+  font-size:16px;color:var(--ink2);line-height:1.78;max-width:680px;margin-bottom:36px;
+}
+.sec-lead strong{color:var(--ink);font-weight:600;}
+
+/* CARDS / GRID SHELLS */
+.shell{
+  background:var(--paper);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;
+}
+.shell-hdr{
+  padding:22px 28px 18px;border-bottom:1px solid var(--bdr);
+  background:var(--bg2);
+  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.shell-hdr h3{
+  font-family:'Playfair Display',serif;font-size:18px;font-weight:700;
+  letter-spacing:-0.02em;color:var(--ink);margin-bottom:3px;
+}
+.shell-hdr p{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink3);}
+
+/* TABS */
+.tabrow{
+  display:flex;gap:3px;background:var(--bg3);
+  border:1px solid var(--bdr);border-radius:8px;padding:3px;flex-shrink:0;
+}
+.tbtn{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  padding:6px 12px;border:none;background:transparent;
+  color:var(--ink3);cursor:pointer;border-radius:6px;
+  transition:all 0.18s;letter-spacing:0.04em;white-space:nowrap;
+}
+.tbtn.on{
+  background:var(--paper);color:var(--g-blue);
+  border:1px solid var(--g-bdim);
+  box-shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+
+.apanel{display:none;}
+.apanel.on{display:block;}
+
+/* BEFORE/AFTER GRID */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:580px){.cgrid{grid-template-columns:1fr;}}
+.mbox{border-radius:12px;padding:18px 22px;}
+.mbox.before{background:var(--g-rdim);border:1px solid rgba(234,67,53,0.18);}
+.mbox.after{background:var(--g-bdim);border:1px solid rgba(26,115,232,0.18);}
+.mbox-lbl{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;
+}
+.mbox.before .mbox-lbl{color:var(--g-red);}
+.mbox.after  .mbox-lbl{color:var(--g-blue);}
+.mbox p{font-size:14px;line-height:1.72;color:var(--ink2);}
+.mbox p strong{color:var(--ink);font-weight:600;}
+.mbox p em{font-style:italic;}
+
+.insight{
+  background:var(--g-ydim);border-left:3px solid var(--g-yel);
+  border-radius:0 10px 10px 0;padding:14px 18px;
+  font-size:14px;color:var(--ink2);line-height:1.72;
+}
+.insight strong{color:var(--ink);font-weight:600;}
+
+/* GTM BRIEF GRID */
+.gcol{display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:680px){.gcol{grid-template-columns:1fr;}}
+.gcell{
+  padding:22px 26px;border-right:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+}
+.gcell:nth-child(even){border-right:none;}
+.gcell.full{grid-column:1/-1;border-right:none;}
+.gcell h4{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  color:var(--g-blue);letter-spacing:0.14em;text-transform:uppercase;
+  margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bdr);
+}
+.gcell p{font-size:14px;color:var(--ink2);line-height:1.75;margin-bottom:8px;}
+.gcell p:last-child{margin-bottom:0;}
+.gcell p strong{color:var(--ink);font-weight:600;}
+.gcell p em{font-style:italic;color:var(--ink2);}
+
+/* TIMELINE */
+.tl{display:flex;flex-direction:column;margin-top:12px;}
+.tlrow{
+  display:grid;grid-template-columns:88px 1fr;
+  gap:16px;padding:14px 0;border-bottom:1px solid var(--bdr);align-items:flex-start;
+}
+.tlrow:last-child{border-bottom:none;}
+.tlwk{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--g-blue);text-transform:uppercase;letter-spacing:0.08em;padding-top:3px;
+}
+.tltxt{font-size:14px;color:var(--ink2);line-height:1.68;}
+.tltxt strong{color:var(--ink);font-weight:600;}
+
+/* KPI ROW */
+.krow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+@media(max-width:480px){.krow{grid-template-columns:1fr 1fr;}}
+.kpi{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:16px;
+}
+.kpi-l{
+  font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);
+  text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;
+}
+.kpi-v{
+  font-family:'Playfair Display',serif;font-size:22px;font-weight:700;
+  color:var(--g-blue);line-height:1;margin-bottom:5px;
+}
+.kpi-d{font-size:12px;color:var(--ink3);line-height:1.5;}
+
+/* BADGE */
+.badge{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  padding:4px 11px;border-radius:4px;letter-spacing:0.1em;text-transform:uppercase;
+  flex-shrink:0;
+}
+.badge.grn{color:var(--g-grn);border:1px solid rgba(52,168,83,0.25);background:var(--g-gdim);}
+.badge.blue{color:var(--g-blue);border:1px solid rgba(26,115,232,0.22);background:var(--g-bdim);}
+.badge.red{color:var(--g-red);border:1px solid rgba(234,67,53,0.22);background:var(--g-rdim);}
+.badge.yel{color:#b45309;border:1px solid rgba(251,188,4,0.3);background:var(--g-ydim);}
+
+/* PERSONA SECTION */
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+@media(max-width:560px){.ptabs{grid-template-columns:1fr;}}
+.ptab{
+  background:var(--paper);border:1px solid var(--bdr);border-radius:14px;
+  padding:18px 20px;cursor:pointer;transition:all 0.2s;
+}
+.ptab:hover{border-color:var(--bmd);}
+.ptab.on{border-color:var(--g-blue);background:var(--g-bdim);}
+.pt-icon{font-size:22px;display:block;margin-bottom:10px;}
+.pt-name{
+  font-family:'Playfair Display',serif;font-size:16px;font-weight:700;
+  color:var(--ink);margin-bottom:5px;
+}
+.pt-desc{font-size:13px;color:var(--ink3);line-height:1.6;}
+
+.p-prompt{
+  text-align:center;padding:32px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  color:var(--ink4);letter-spacing:0.08em;text-transform:uppercase;
+  background:var(--bg2);border:1px dashed var(--bdr);border-radius:12px;
+}
+.p-output{display:none;padding:24px 28px;background:var(--paper);border:1px solid var(--g-blue);border-radius:14px;}
+.p-output.on{display:block;}
+.p-otag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--g-blue);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;
+}
+.p-ohed{
+  font-family:'Playfair Display',serif;font-size:clamp(18px,2.5vw,24px);
+  font-weight:700;color:var(--ink);margin-bottom:14px;line-height:1.25;
+}
+.p-obody{font-size:15px;color:var(--ink2);line-height:1.8;}
+
+/* ICP TABLE */
+.icpwrap{background:var(--paper);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;margin-top:20px;}
+.icph{padding:20px 26px 16px;border-bottom:1px solid var(--bdr);}
+.icph h4{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.icph p{font-size:13px;color:var(--ink3);}
+.icpscroll{overflow-x:auto;}
+table.icp{width:100%;border-collapse:collapse;font-size:13px;}
+table.icp thead{background:var(--bg2);}
+table.icp th{
+  padding:12px 16px;text-align:left;
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);
+  border-bottom:1px solid var(--bdr);white-space:nowrap;
+}
+table.icp td{
+  padding:14px 16px;border-bottom:1px solid var(--bdr);
+  color:var(--ink2);vertical-align:top;line-height:1.6;
+}
+table.icp tr:last-child td{border-bottom:none;}
+table.icp td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;}
+table.icp tr:hover td{background:var(--bg2);}
+
+/* MEASUREMENT FRAMEWORK — COLUMN LAYOUT */
+.mf-wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--bdr);border-radius:16px;overflow:hidden;background:var(--paper);}
+@media(max-width:680px){.mf-wrap{grid-template-columns:1fr;}}
+.mf-col{padding:24px 22px;border-right:1px solid var(--bdr);}
+.mf-col:last-child{border-right:none;}
+.mf-icon{font-size:24px;margin-bottom:12px;}
+.mf-title{
+  font-family:'Playfair Display',serif;font-size:16px;font-weight:700;
+  color:var(--ink);margin-bottom:8px;
+}
+.mf-desc{font-size:13px;color:var(--ink2);line-height:1.72;margin-bottom:16px;}
+.mf-tag{
+  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;
+}
+.mf-tag.b{color:var(--g-blue);background:var(--g-bdim);border:1px solid rgba(26,115,232,0.2);}
+.mf-tag.r{color:var(--g-red);background:var(--g-rdim);border:1px solid rgba(234,67,53,0.2);}
+.mf-tag.g{color:var(--g-grn);background:var(--g-gdim);border:1px solid rgba(52,168,83,0.2);}
+
+/* STAT STRIP */
+.stat-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border:1px solid var(--bdr);border-radius:16px;overflow:hidden;
+  background:var(--paper);margin-bottom:32px;
+}
+@media(max-width:640px){.stat-strip{grid-template-columns:1fr 1fr;}}
+.stat-cell{
+  padding:22px 24px;border-right:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+}
+.stat-cell:last-child{border-right:none;}
+.stat-n{
+  font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);
+  font-weight:700;color:var(--g-blue);line-height:1;margin-bottom:6px;
+}
+.stat-n.r{color:var(--g-red);}
+.stat-n.g{color:var(--g-grn);}
+.stat-n.y{color:#b45309;}
+.stat-d{font-size:12px;color:var(--ink3);line-height:1.5;}
+
+/* FRAMEWORK DIAGRAM — ABM */
+.abm-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+@media(max-width:640px){.abm-wrap{grid-template-columns:1fr;}}
+.abm-card{
+  background:var(--paper);border:1px solid var(--bdr);border-radius:14px;
+  padding:20px 22px;
+}
+.abm-card-num{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--ink4);letter-spacing:0.1em;margin-bottom:8px;
+}
+.abm-card h4{
+  font-family:'Playfair Display',serif;font-size:16px;font-weight:700;
+  color:var(--ink);margin-bottom:8px;
+}
+.abm-card p{font-size:13px;color:var(--ink2);line-height:1.72;}
+.abm-card p strong{color:var(--ink);font-weight:600;}
+
+/* PARTNERSHIP SECTION */
+.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
+@media(max-width:580px){.partner-grid{grid-template-columns:1fr;}}
+.pcard{background:var(--paper);border:1px solid var(--bdr);border-radius:14px;padding:22px;}
+.pcard-type{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;
+}
+.pcard h4{
+  font-family:'Playfair Display',serif;font-size:18px;font-weight:700;
+  color:var(--ink);margin-bottom:8px;line-height:1.2;
+}
+.pcard p{font-size:13px;color:var(--ink2);line-height:1.7;margin-bottom:12px;}
+.pcard p strong{color:var(--ink);font-weight:600;}
+.pcard-metric{
+  background:var(--bg2);border-radius:8px;padding:10px 14px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink2);
+}
+.pcard-metric strong{color:var(--g-blue);font-weight:600;}
+
+/* OTHER WORK */
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:640px){.wgrid{grid-template-columns:1fr;}}
+.wcard{
+  background:var(--paper);border:1px solid var(--bdr);border-radius:14px;
+  padding:22px 24px;text-decoration:none;display:block;
+  transition:all 0.2s;position:relative;overflow:hidden;
+}
+.wcard:hover{border-color:var(--bmd);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.07);}
+.wcard-tag{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;
+}
+.wcard h4{
+  font-family:'Playfair Display',serif;font-size:17px;font-weight:700;
+  color:var(--ink);margin-bottom:8px;line-height:1.3;
+}
+.wcard p{font-size:13px;color:var(--ink2);line-height:1.72;margin-bottom:16px;}
+.warr{
+  font-size:18px;color:var(--g-blue);display:block;
+  transition:transform 0.2s;
+}
+.wcard:hover .warr{transform:translateX(4px);}
+
+/* ABODY (inside shell) */
+.abody{padding:26px 28px;}
+
+/* SIGNATURE */
+.sig{
+  padding:56px 0 64px;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:28px;border-top:3px solid var(--ink);
+}
+.sig-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,6vw,72px);font-weight:800;
+  letter-spacing:-0.03em;color:var(--ink);line-height:0.95;
+}
+.sig-name span{color:var(--g-blue);}
+.sig-det{font-size:14px;color:var(--ink3);line-height:2.1;margin-top:10px;}
+.sig-det a{color:var(--ink2);text-decoration:none;transition:color 0.15s;}
+.sig-det a:hover{color:var(--g-blue);}
+
+.sig-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.sbtn{
+  font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:600;
+  padding:12px 24px;border-radius:100px;border:none;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.15s;
+}
+.sbtn.pri{background:var(--g-blue);color:#fff;}
+.sbtn.pri:hover{opacity:0.88;}
+.sbtn.ghost{
+  background:transparent;color:var(--ink);
+  border:1px solid var(--bmd);
+}
+.sbtn.ghost:hover{border-color:var(--ink);background:var(--bg2);}
+
+/* DIVIDER */
+.rule{height:1px;background:var(--bdr);margin:32px 0;}
+
+/* CALLOUT */
+.callout{
+  background:var(--g-bdim);border-left:4px solid var(--g-blue);
+  border-radius:0 12px 12px 0;padding:18px 22px;
+  font-size:15px;color:var(--ink2);line-height:1.75;margin-top:20px;
+}
+.callout strong{color:var(--ink);font-weight:600;}
+
+/* ABODY PADDING INSIDE SHELL */
+.spad{padding:28px;}
+</style>
+</head>
+<body>
+
+<div class="rbar" id="rbar"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-i">
+    <div class="nav-logo">
+      Bhanu Kumar
+      <span class="x">/</span>
+      <span class="g">
+        <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+      </span>
+    </div>
+    <div class="nav-links">
+      <a href="#framework" class="np">Measurement</a>
+      <a href="#gtm" class="np">GTM Brief</a>
+      <a href="#partnerships" class="np">Partnerships</a>
+      <a href="#audiences" class="np">Audience Intel</a>
+      <a href="#work" class="np">Other Work</a>
+      <a href="mailto:bhanukumar0902@gmail.com" class="np cta">Say hello</a>
+    </div>
+    <button class="hamburger" id="hbg" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="mob-menu" id="mob">
+  <a href="#framework" onclick="closeMob()">Measurement</a>
+  <a href="#gtm" onclick="closeMob()">GTM Brief</a>
+  <a href="#partnerships" onclick="closeMob()">Partnerships</a>
+  <a href="#audiences" onclick="closeMob()">Audience Intel</a>
+  <a href="#work" onclick="closeMob()">Other Work</a>
+  <a href="mailto:bhanukumar0902@gmail.com" class="cta-mob" onclick="closeMob()">Say hello</a>
+</nav>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="mast-i">
+    <div class="mast-kicker reveal">
+      <div class="mast-dots">
+        <div class="dot b"></div>
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+      </div>
+      <span class="mast-kicker-txt">Proof of Work &nbsp;&middot;&nbsp; PMM, India Marketing &nbsp;&middot;&nbsp; Special Projects, Partnerships &amp; Analytics</span>
+    </div>
+
+    <h1 class="mast-title reveal">
+      Marketing<br>
+      <em>that moves</em><br>
+      <span class="accent">the needle.</span>
+    </h1>
+
+    <p class="mast-sub reveal">
+      Google is not struggling to reach people. It is struggling to prove, in a number that finance and product both trust, that the reach is actually working. This page is about that problem: <strong>measurement frameworks, co-marketing that converts, and the messy cross-functional work in between.</strong>
+    </p>
+
+    <div class="mast-meta reveal">
+      <div class="meta-cell">
+        <div class="meta-label">Prepared by</div>
+        <div class="meta-val">Bhanu Kumar</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">Focus area</div>
+        <div class="meta-val">India Marketing</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">Sections</div>
+        <div class="meta-val">4 + Other Work</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">Resume</div>
+        <div class="meta-val"><a href="https://drive.google.com/file/d/1Jwngzlr-JzFRkWc8bzOQWnCythM_Gawp/view" target="_blank" rel="noopener" style="color:var(--g-blue);text-decoration:none;font-weight:600;">View PDF &rarr;</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== PART 01 — MEASUREMENT FRAMEWORK ===================== -->
+<section id="framework">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 01</span>
+      <span class="sec-nm">Measurement Framework</span>
+    </div>
+
+    <h2 class="sec-title reveal">The three-layer model<br><em>Google's India marketing needs.</em></h2>
+    <p class="sec-lead reveal">
+      Google Marketing Live India 2025 made one thing clear: the tools are there: Meridian, incrementality experiments, enhanced MTA, branded search attribution. The harder problem is getting the marketing org to actually use them as a decision-making system rather than a reporting decoration. Here is how I would build that infrastructure inside the team.
+    </p>
+
+    <!-- STAT CONTEXT STRIP -->
+    <div class="stat-strip reveal">
+      <div class="stat-cell">
+        <div class="stat-n">87%</div>
+        <div class="stat-d">of Indian consumers discover new brands on Google or YouTube, yet most attribution models still miss the upper funnel entirely</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n r">10%+</div>
+        <div class="stat-d">growth in query types triggering AI Overviews in India. Search behaviour is moving faster than most measurement models can keep up with</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n g">$5K</div>
+        <div class="stat-d">Google's new minimum for incrementality testing in 2025. No longer an enterprise-only tool, but most teams still have not built it into their workflow</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n y">59%</div>
+        <div class="stat-d">revenue boost for businesses at mature AI adoption. That gap is sitting on the table for every brand still running on last-click attribution in India</div>
+      </div>
+    </div>
+
+    <!-- THREE LAYER FRAMEWORK -->
+    <div class="mf-wrap reveal">
+      <div class="mf-col">
+        <div class="mf-icon">&#x1F9EA;</div>
+        <div class="mf-title">Layer 1: Incrementality as the baseline</div>
+        <p class="mf-desc">Not every campaign needs an incrementality test. But every budget decision should be informed by one. The first job is building a testing calendar: no more one-off experiments, but a rolling programme tied to campaign windows. Google Ads now runs these at $5K minimum with Bayesian methodology. Most Indian market teams still treat them as one-offs. Making them routine is the structural change.</p>
+        <span class="mf-tag b">Incrementality</span>
+      </div>
+      <div class="mf-col">
+        <div class="mf-icon">&#x1F5FA;&#xFE0F;</div>
+        <div class="mf-title">Layer 2: MMM for cross-channel read</div>
+        <p class="mf-desc">Meridian gives Google a credible open-source framework to share with its own marketing org. The India-specific model needs to account for the fact that consumers here move across Search, YouTube Shorts, and offline simultaneously. A model calibrated only on digital touchpoints will consistently undervalue upper-funnel spend. The goal is a quarterly scenario planner that finance and marketing both trust enough to act on.</p>
+        <span class="mf-tag r">MMM / Meridian</span>
+      </div>
+      <div class="mf-col">
+        <div class="mf-icon">&#x1F9F5;</div>
+        <div class="mf-title">Layer 3: Attribution that actually threads the journey</div>
+        <p class="mf-desc">The modern Indian consumer is not linear. They search on desktop, watch on CTV, tap on mobile, and buy offline. Enhanced MTA with view-through conversions and branded search attribution, both announced at GML 2025, are the right tools for this. But tools sitting in a dashboard nobody checks are not measurement. The third layer is a weekly insight ritual that generates one decision, not one slide.</p>
+        <span class="mf-tag g">Attribution / MTA</span>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <strong>The framing I would bring to this team:</strong> Incrementality tells you what you caused. MMM tells you where to invest next. Attribution tells you how the journey happened. These are three different questions. Conflating them is how marketing teams end up with three numbers that all look good and no one believes any of them.
+    </div>
+
+    <!-- TAB SECTION — BEFORE/AFTER ON SPECIFIC SCENARIOS -->
+    <div style="margin-top:40px;">
+      <div class="shell reveal">
+        <div class="shell-hdr">
+          <div>
+            <h3>Measurement in practice: Before and after</h3>
+            <p>Three scenarios where the framework changes the decision</p>
+          </div>
+          <div class="tabrow">
+            <button class="tbtn on" onclick="swTab('festive',this)">Festive season</button>
+            <button class="tbtn" onclick="swTab('launch',this)">Product launch</button>
+            <button class="tbtn" onclick="swTab('partner',this)">Partner campaign</button>
+          </div>
+        </div>
+        <div class="abody">
+
+          <!-- FESTIVE -->
+          <div class="apanel on" id="ap-festive">
+            <div class="cgrid">
+              <div class="mbox before">
+                <div class="mbox-lbl">Without the framework</div>
+                <p>Diwali campaign runs. Revenue spikes. Marketing takes credit. Finance asks whether that spike would have happened anyway. Organic demand during festive season is enormous. Marketing cannot answer with confidence. Budget for next year is flat because the CFO is not convinced the spend actually did anything incremental.</p>
+              </div>
+              <div class="mbox after">
+                <div class="mbox-lbl">With the framework</div>
+                <p><strong>Geo-based incrementality test runs alongside the campaign.</strong> Hold-out regions show organic lift is about 40% of what was seen in exposed regions. Marketing can now demonstrate 60% of the revenue spike was genuinely caused by spend. The next year's budget conversation starts from a number finance trusts. The team also knows where to concentrate spend: Search performed better than YouTube Shorts for direct conversions, but Shorts drove branded search lift that Search then converted.</p>
+              </div>
+            </div>
+            <div class="insight">
+              <strong>The decision this enables:</strong> Shifting 15% of mid-funnel budget to the channel combination that the data showed works, not the channel that got last-click credit.
+            </div>
+          </div>
+
+          <!-- LAUNCH -->
+          <div class="apanel" id="ap-launch">
+            <div class="cgrid">
+              <div class="mbox before">
+                <div class="mbox-lbl">Without the framework</div>
+                <p>New Google product feature launches in India. Marketing runs awareness campaign. Downloads go up. Product team says the feature itself drove adoption. Users were already waiting for it. Marketing says the campaign drove it. No one can settle the argument because there is no control group. Six weeks in, the budget question arrives and the team is guessing.</p>
+              </div>
+              <div class="mbox after">
+                <div class="mbox-lbl">With the framework</div>
+                <p><strong>Pre-launch: incrementality test designed into the launch plan, not retrofitted after it.</strong> Launch is staggered by geography, which is standard for India where state-level differences are real. The hold-out region gives a clean read on organic adoption vs. driven adoption. Branded search attribution shows which awareness touchpoints created the search intent that converted. MMM baseline, updated post-launch, quantifies the media contribution to the uplift. Product and marketing are working from the same number.</p>
+              </div>
+            </div>
+            <div class="insight">
+              <strong>The decision this enables:</strong> Knowing whether the next feature launch needs the same marketing weight, more, or less. The last one is now a calibrated data point, not a story.
+            </div>
+          </div>
+
+          <!-- PARTNER -->
+          <div class="apanel" id="ap-partner">
+            <div class="cgrid">
+              <div class="mbox before">
+                <div class="mbox-lbl">Without the framework</div>
+                <p>Co-marketing campaign with a major Indian telecom partner. Both sides claim reach numbers from their own platforms. The numbers do not reconcile. There is no shared measurement methodology. The post-campaign report is a collection of each side's best metrics. The next renewal conversation is awkward because neither side knows if the joint programme actually moved anything for either of them.</p>
+              </div>
+              <div class="mbox after">
+                <div class="mbox-lbl">With the framework</div>
+                <p><strong>Measurement methodology agreed before spend is committed.</strong> Shared KPIs are defined at the brief stage. Reach is a vanity metric here; what matters is whether joint customers show higher engagement with both platforms post-campaign. Attribution for the partnership uses a combination of first-party data from both sides and a geo-lift test in two comparable markets. The results report is co-authored, not two separate slides pasted together. Renewal conversation starts with a shared number.</p>
+              </div>
+            </div>
+            <div class="insight">
+              <strong>The decision this enables:</strong> A clear go/no-go framework for partnership renewals that is grounded in actual incremental value, not reach reports that look good but answer the wrong question.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== PART 02 — GTM BRIEF ===================== -->
+<section id="gtm">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 02</span>
+      <span class="sec-nm">GTM Brief / Special Project</span>
+    </div>
+
+    <h2 class="sec-title reveal">AI Overviews for Indian advertisers:<br><em>the GTM brief nobody has written yet.</em></h2>
+    <p class="sec-lead reveal">
+      Google is launching ads in AI Overviews on mobile and desktop in India later this year. This is not a small product update. It changes the search surface advertisers have built their entire Indian digital strategy around. Someone in the marketing org needs to own the go-to-market for this shift: build the narrative, brief sales, write the measurement playbook, and make sure advertisers do not panic. That is the kind of special project this role is built for.
+    </p>
+
+    <div class="shell reveal">
+      <div class="shell-hdr">
+        <div>
+          <h3>AI Overviews ads India launch: Internal GTM brief</h3>
+          <p>Sample deliverable &nbsp;&middot;&nbsp; draft quality, real thinking</p>
+        </div>
+        <span class="badge grn">Sample deliverable</span>
+      </div>
+      <div class="gcol">
+
+        <div class="gcell">
+          <h4>What is actually changing</h4>
+          <p>Search ads in India are moving from a static SERP to an AI-generated response surface. The ad sits inside the Overview, not below it. This is not just a placement change. It changes the creative requirements, the bidding logic (Performance Max becomes even more important), and the measurement framework because the click journey now starts mid-generation, not at a results list.</p>
+          <p>The advertiser question is simple: <strong>"Will my CPCs go up and will I lose control of where I appear?"</strong> The GTM brief needs to answer that before sales gets in a room with a nervous client.</p>
+        </div>
+
+        <div class="gcell">
+          <h4>Who needs what and when</h4>
+          <p>Three distinct internal audiences, three different timelines. <strong>Sales teams</strong> need the FAQ and objection-handling guide 6 weeks before launch. They are fielding questions right now from advertisers who read the GML announcements. <strong>Agency partners</strong> need a measurement playbook with specific instructions on how to read AI Overview impression data in Google Analytics. <strong>Advertisers directly</strong> need a phased readiness checklist: asset quality, Performance Max setup, audience signals, and first-party data connection.</p>
+        </div>
+
+        <div class="gcell">
+          <h4>The narrative problem to solve</h4>
+          <p>India's digital advertising market runs on familiarity with traditional search ads. AI Overviews feel opaque to a CMO who built their entire Q3 plan around keyword bids. The message cannot be "trust the AI." It has to be "here is exactly how this performs, here is how you measure it, and here is why it is actually better for your brand consideration metrics."</p>
+          <p><em>Framing: this is not Google changing the rules. This is Google giving advertisers earlier access to the surface where their customers are already spending more time.</em></p>
+        </div>
+
+        <div class="gcell">
+          <h4>Indian market nuance</h4>
+          <p>AI Overviews in India launch in English first. But Google Search in India spans 9 Indian languages with real commercial intent. The advertiser brief needs to address this explicitly: what does the roadmap look like for Hindi, Tamil, Telugu? If that information is not in the brief, the first question from a large Indian e-commerce advertiser will be about vernacular coverage, and "we're working on it" is not a satisfying answer when they are being asked to rethink their bidding strategy.</p>
+        </div>
+
+        <div class="gcell full">
+          <h4>Launch sequence</h4>
+          <div class="tl">
+            <div class="tlrow">
+              <div class="tlwk">T&minus;8 weeks</div>
+              <div class="tltxt"><strong>Internal alignment.</strong> Brief product, sales, and measurement teams on the narrative framework. Agreement on the one number we are using to prove advertiser ROI in the first 90 days. Not impressions. Not clicks. <strong>Incremental conversions attributable to AI Overview placement vs. standard search.</strong></div>
+            </div>
+            <div class="tlrow">
+              <div class="tlwk">T&minus;6 weeks</div>
+              <div class="tltxt"><strong>Agency partner briefing.</strong> Dedicated session with the 15 largest agency partners in India. Not a press release read-out. A working session where they build the first client migration plan. Give them the measurement playbook before they have to ask for it. The agencies who understand AI Overviews earliest will move their clients fastest. That is squarely in Google's interest.</div>
+            </div>
+            <div class="tlrow">
+              <div class="tlwk">T&minus;3 weeks</div>
+              <div class="tltxt"><strong>Beta readiness program.</strong> 25&ndash;30 advertisers across e-commerce, fintech, and D2C given early access. These are not chosen for spend size. They are chosen for measurement maturity. Advertisers who cannot read attribution data will generate noisy early results. The beta group needs to be able to co-author the case study, not just quote a number their agency gave them.</div>
+            </div>
+            <div class="tlrow">
+              <div class="tlwk">Launch day</div>
+              <div class="tltxt"><strong>Staggered rollout with live measurement briefing.</strong> No big-bang announcement. Rollout by campaign type starting with Performance Max, then moving to standard search. Weekly measurement reviews for beta advertisers for the first 6 weeks. The data from those reviews becomes the evidence base for the broader advertiser enablement programme.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gcell full" style="border-bottom:none;">
+          <h4>How we know this is working</h4>
+          <div class="krow">
+            <div class="kpi">
+              <div class="kpi-l">Primary metric</div>
+              <div class="kpi-v">iROAS</div>
+              <div class="kpi-d">Incremental ROAS for AI Overview placements vs. standard search in matched advertiser cohort</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-l">Adoption signal</div>
+              <div class="kpi-v">Opt-in rate</div>
+              <div class="kpi-d">% of eligible Indian advertisers actively opted in to AI Overview ad placements within 90 days of launch</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-l">Retention signal</div>
+              <div class="kpi-v">Spend share</div>
+              <div class="kpi-d">AI Overview share of total search ad spend among beta cohort at 30, 60, and 90 days. Are they increasing their allocation?</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== PART 03 — PARTNERSHIPS ===================== -->
+<section id="partnerships">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 03</span>
+      <span class="sec-nm">Co-Marketing Partnership Strategy</span>
+    </div>
+
+    <h2 class="sec-title reveal">Two partnerships worth building <em>properly</em><br>in the Indian market right now.</h2>
+    <p class="sec-lead reveal">
+      The JD talks about partnerships that are "not just operational, but transformative." That is a meaningful distinction. An operational partnership is a logo swap and a shared press release. A transformative one changes how the partner thinks about their customers, and anchors both brands in the process. Here are two I would prioritise and how I would run them.
+    </p>
+
+    <div class="partner-grid reveal">
+
+      <div class="pcard">
+        <div class="pcard-type" style="color:var(--g-blue);">Partnership Type &nbsp;&middot;&nbsp; Data + Reach</div>
+        <h4>Google x ONDC: Making discovery native to open commerce</h4>
+        <p>India's Open Network for Digital Commerce now has 7.5M+ sellers and is processing real transaction volume. Most of these sellers have zero digital marketing sophistication. They set up their ONDC store and wait. <strong>Google has the search intent data. ONDC has the seller base. The partnership builds itself if framed correctly.</strong></p>
+        <p>The co-marketing brief: Google Business Profile integration with ONDC seller accounts, surfacing ONDC products in local search results, and a joint seller education programme. Google's ask from sellers: connect your first-party data. ONDC's ask from Google: preferential discovery for verified ONDC listings. Both sides get what they need and neither has to compromise their core model.</p>
+        <div class="pcard-metric">Measurement anchor: <strong>% of ONDC sellers with active Google Business profiles; incremental search impressions for participating sellers vs. control cohort</strong></div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-type" style="color:var(--g-grn);">Partnership Type &nbsp;&middot;&nbsp; Content + Credibility</div>
+        <h4>Google x Zepto/Blinkit: Real-time intent meets real-time fulfilment</h4>
+        <p>Quick commerce in India is a data goldmine that barely anyone has tapped for marketing intelligence. When someone searches "headache tablet" on Google at 11pm, the next logical step is buying it. The gap between search intent and fulfilment is about 12 minutes right now. <strong>A co-marketing partnership closes that gap at the moment of highest intent.</strong></p>
+        <p>The programme: Shopping ads in India that surface quick-commerce fulfilment options natively, inventory-aware, location-aware, and time-aware. Zepto gets the intent signal. Google captures the full conversion data with first-party consent. The measurement story writes itself: for the first time, you can attribute a search impression to an offline delivery 12 minutes later. That is the case study every brand advertiser in India wants to read.</p>
+        <div class="pcard-metric">Measurement anchor: <strong>Attributed conversion rate from search impression to quick-commerce order; branded search lift for participating FMCG partners post-programme</strong></div>
+      </div>
+
+    </div>
+
+    <div class="callout reveal" style="margin-top:20px;">
+      Both of these are structured around a principle the JD points to directly: <strong>every partnership should be evaluated on whether it makes Google's measurement story more compelling, not just whether it extends reach.</strong> Reach without proof is noise. Reach with a clean attribution story is a case study that sells the next 50 partnerships.
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== PART 04 — AUDIENCE INTELLIGENCE ===================== -->
+<section id="audiences">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 04</span>
+      <span class="sec-nm">India Audience Intelligence</span>
+    </div>
+
+    <h2 class="sec-title reveal">The Indian market is not one market.<br><em>Three advertisers. Three different blockers.</em></h2>
+    <p class="sec-lead reveal">
+      Google India's marketing org sits between two realities: a product suite that works identically everywhere, and an advertiser base with wildly different levels of sophistication, trust, and budget confidence. The strategic glue this role is meant to provide (the JD's phrase, not mine) is understanding which conversation to have with which advertiser, and making sure the measurement framework, the partner programme, and the sales enablement all speak to the right blocker. Pick one below.
+    </p>
+
+    <!-- PERSONA TABS -->
+    <div class="ptabs reveal">
+      <div class="ptab" onclick="swPersona('sme',this)">
+        <span class="pt-icon">&#x1F3EA;</span>
+        <div class="pt-name">The SME owner</div>
+        <div class="pt-desc">Running a 5&ndash;50 person business. Probably on Google Business Profile. Suspicious of anything that costs money they cannot directly trace to a sale.</div>
+      </div>
+      <div class="ptab" onclick="swPersona('mid',this)">
+        <span class="pt-icon">&#x1F4C8;</span>
+        <div class="pt-name">The mid-market CMO</div>
+        <div class="pt-desc">Rs 2&ndash;20Cr digital budget. Knows the tools exist but is running last-click attribution because nobody has had the conversation about why it is misleading.</div>
+      </div>
+      <div class="ptab" onclick="swPersona('enterprise',this)">
+        <span class="pt-icon">&#x1F3D7;&#xFE0F;</span>
+        <div class="pt-name">The enterprise buyer</div>
+        <div class="pt-desc">Large Indian conglomerate or MNC with India P&amp;L. Multiple agencies, fragmented measurement, and a CFO who does not trust the marketing dashboard.</div>
+      </div>
+    </div>
+
+    <div class="p-prompt reveal" id="p-prompt">Select an advertiser type to see where the message shifts</div>
+    <div class="p-output reveal" id="p-output">
+      <div class="p-otag" id="p-tag"></div>
+      <div class="p-ohed" id="p-hed"></div>
+      <div class="p-obody" id="p-body"></div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="icpwrap reveal">
+      <div class="icph">
+        <h4>Same products. Different conversations. Different unlocks.</h4>
+        <p>The Indian market requires this segmentation to run. One message for all three of these audiences is a message none of them will act on.</p>
+      </div>
+      <div class="icpscroll">
+        <table class="icp">
+          <thead>
+            <tr>
+              <th>Advertiser type</th>
+              <th>Real blocker</th>
+              <th>What actually moves them</th>
+              <th>Best partnership angle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SME owner</td>
+              <td>They cannot connect spend to revenue. Every rupee on Google feels like a gamble. They have often been burned by agency promises that did not materialise.</td>
+              <td>Show them the measurement first, before asking for spend. A Business Profile with call tracking data they can see themselves costs nothing and builds the trust that allows the bigger conversation.</td>
+              <td>ONDC partnership: Google as the discovery layer for their store, with visible performance data they own</td>
+            </tr>
+            <tr>
+              <td>Mid-market CMO</td>
+              <td>Attribution reports from three different platforms never agree. They present the best number in the QBR and hope finance does not ask too many questions. They know there is a better way but nobody has built it for them.</td>
+              <td>The measurement conversation, not the product conversation. Show them what a calibrated MMM would say about their current media mix before ever mentioning a new ad format. Make them feel heard on the measurement problem first.</td>
+              <td>Meridian-based measurement partnership with their agency; joint case study rights in exchange for early data access</td>
+            </tr>
+            <tr>
+              <td>Enterprise buyer</td>
+              <td>Three agencies, four platforms, no single source of truth. The CFO has frozen incremental digital budget pending a proper measurement audit. Procurement is involved in every media conversation and does not speak marketing fluently.</td>
+              <td>A pilot programme with a defined end state: one unified measurement view, agreed methodology, and a number that finance co-owns. Not a pitch for more ad spend. A proposal to fix the measurement foundation first, with Google's tools doing the work.</td>
+              <td>Meridian deployment as the measurement infrastructure, with Google account team acting as the integration bridge across their agency ecosystem</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== PART 05 — OTHER WORK ===================== -->
+<section id="work" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 05</span>
+      <span class="sec-nm">Other Relevant Work</span>
+    </div>
+    <h2 class="sec-title reveal">More work, <em>if you want to look.</em></h2>
+    <p class="sec-lead reveal">
+      Picked for what syncs most with the work in this brief: measurement thinking, GTM strategy, partnership frameworks, and audience segmentation. Not a portfolio dump.
+    </p>
+
+    <div class="wgrid reveal">
+
+      <a href="https://bhanuexcalibur.github.io/RevPoints_Audit/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Growth audit &nbsp;&middot;&nbsp; Loyalty / Measurement</div>
+        <h4>Revolut RevPoints: Growth Audit</h4>
+        <p>Full audit of RevPoints' 53M dormant user problem. Includes an interactive activation calculator, competitive benchmark table, and a 30-60-90 day reactivation plan. The analytical framework in this audit is the same kind of thinking the measurement layer in Part 01 requires.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/Cashfree/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">India payments &nbsp;&middot;&nbsp; B2B GTM</div>
+        <h4>Cashfree: India Payments GTM</h4>
+        <p>Product marketing work for an India-native payments infrastructure company. Directly relevant to understanding Indian advertiser and merchant segments: which buyer speaks to ROI, which speaks to compliance, and which needs the integration story first.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/Razorpay/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">India fintech &nbsp;&middot;&nbsp; Audience segmentation</div>
+        <h4>Razorpay: Proof of Work</h4>
+        <p>Full PMM brief for one of India's most recognised fintech brands. Covers three distinct buyer segments with different blockers, messaging strategy, and GTM priorities. The same segmentation challenge Google's India marketing team faces with its advertiser base.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/Lifesight/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Measurement marketing &nbsp;&middot;&nbsp; MTA / Attribution</div>
+        <h4>Lifesight: Marketing Attribution</h4>
+        <p>Proof of work for a marketing measurement and customer intelligence platform. The measurement framework in Part 01 of this page draws directly from thinking developed here: how to position incrementality and MTA as a decision system, not a reporting system.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+
+      <a href="https://bhanuexcalibur.github.io/Boundless-PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">B2B messaging &nbsp;&middot;&nbsp; Cross-functional GTM</div>
+        <h4>Boundless: Messaging and GTM Audit</h4>
+        <p>Three-buyer messaging rewrite for a compliance infrastructure product. Same challenge Google faces with its advertiser segmentation: one product, three completely different reasons to care about it, three different internal teams who need to carry a different version of the story.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<div class="wrap">
+  <div class="sig reveal">
+    <div>
+      <div class="sig-name">Bhanu <span>Kumar</span></div>
+      <div class="sig-det">
+        <a href="mailto:bhanukumar0902@gmail.com">bhanukumar0902@gmail.com</a><br>
+        <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">linkedin.com/in/bhanuexcalibur</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://x.com/excaliburbhanu" target="_blank" rel="noopener">@excaliburbhanu</a>
+      </div>
+    </div>
+    <div class="sig-btns">
+      <a class="sbtn pri" href="mailto:bhanukumar0902@gmail.com">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="sbtn ghost" href="https://drive.google.com/file/d/1Jwngzlr-JzFRkWc8bzOQWnCythM_Gawp/view" target="_blank" rel="noopener">Full resume &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// NAV
+function toggleMob() {
+  document.getElementById('mob').classList.toggle('open');
+  document.getElementById('hbg').classList.toggle('open');
+}
+function closeMob() {
+  document.getElementById('mob').classList.remove('open');
+  document.getElementById('hbg').classList.remove('open');
+}
+
+// READING BAR
+window.addEventListener('scroll', function(){
+  var el = document.documentElement;
+  var sc = el.scrollTop || document.body.scrollTop;
+  var h  = el.scrollHeight - el.clientHeight;
+  document.getElementById('rbar').style.width = (sc / h * 100) + '%';
+});
+
+// TABS
+function swTab(id, btn) {
+  document.querySelectorAll('.apanel').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.tbtn').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('ap-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// PERSONAS
+var personas = {
+  sme: {
+    tag:  'Advertiser profile: The SME owner',
+    hed:  'The goal is not to sell them more ads. It is to give them a number they trust first.',
+    body: 'An SME owner in Jaipur or Surat running a family business on Google Business Profile is not thinking about Performance Max or AI Overviews. They are thinking about whether the Rs 5,000 they spent last month brought in a customer. The conversation Google needs to have with this segment is about measurement before spend. Give them call tracking data, show them which searches drove to their door, and let them see it in a dashboard they can actually read. Trust is the product here. The ad product comes after.'
+  },
+  mid: {
+    tag:  'Advertiser profile: The mid-market CMO',
+    hed:  'They already know last-click is broken. They just need someone to build them the alternative.',
+    body: "A CMO managing Rs 5 crore of digital spend across Google, Meta, and programmatic already knows that the attribution reports do not agree. They present whichever number looks best and move on. What they actually want is one unified view that their agency and their CFO will both accept. The Google conversation that lands is the one that leads with the measurement fix: Meridian, calibrated by incrementality experiments, producing a quarterly scenario planner that finance co-owns. Land that first. The rest of the product sell is easy once they trust the number."
+  },
+  enterprise: {
+    tag:  'Advertiser profile: The enterprise buyer',
+    hed:  'The CFO has frozen the budget. That is the actual problem to solve.',
+    body: 'A large Indian conglomerate with three agencies and four measurement dashboards is not ready to hear about AI Overviews. They are dealing with a measurement crisis where nobody agrees on a number. The right entry point is a measurement audit proposal. Google offers Meridian, the account team acts as the integration layer across their agency ecosystem, and the output is a single measurement view that finance signs off on. Once that exists, every subsequent conversation about new formats or increased investment starts from a foundation of shared trust. The $0 proposal is usually the one that unlocks the seven-figure spend.'
+  }
+};
+
+function swPersona(type, card) {
+  document.querySelectorAll('.ptab').forEach(function(c){ c.classList.remove('on'); });
+  card.classList.add('on');
+  var d = personas[type];
+  document.getElementById('p-tag').textContent  = d.tag;
+  document.getElementById('p-hed').textContent  = d.hed;
+  document.getElementById('p-body').textContent = d.body;
+  document.getElementById('p-prompt').style.display = 'none';
+  var out = document.getElementById('p-output');
+  out.classList.add('on');
+  out.style.opacity = '0';
+  out.style.transform = 'translateY(8px)';
+  out.style.transition = 'opacity 0.28s ease, transform 0.28s ease';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      out.style.opacity = '1';
+      out.style.transform = 'translateY(0)';
+    });
+  });
+}
+
+// SCROLL REVEAL
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.05, rootMargin:'0px 0px -10px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
+</html>
